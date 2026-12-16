@@ -37,11 +37,10 @@ check() {
 }
 
 package_audiolaz-player() {
-  depends=(alsa-lib glibc)
+  depends=(alsa-lib glibc snd-audiolaz-dkms)   # the audiolaz sound card: any application plays into the player
   optdepends=('flac: FLAC streams from Roon/LMS and UPnP (libFLAC, opened at run time)'
               'shairport-sync: AirPlay input (through the snd-aloop Loopback)'
-              'librespot: Spotify Connect input (through the snd-aloop Loopback)'
-              'snd-audiolaz-dkms: the audiolaz sound card, any application plays into the player')
+              'librespot: Spotify Connect input (through the snd-aloop Loopback)')
   backup=(etc/audiolaz-player.conf)
 
   cd "$pkgbase-$pkgver"
