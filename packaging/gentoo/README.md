@@ -103,8 +103,8 @@ systemctl enable --now audiolaz-player
 
 Either way the player runs as root (real-time threads, memory locked; `rc_ulimit` and `LimitRTPRIO=`/`LimitMEMLOCK=`
 allow them), keeps its state in `/var/lib/audiolaz-player`, and its page is `http://<this machine>:8765`.
-`OPTIONS` defaults to `--loop none --squeeze auto` (Roon/LMS and UPnP): the player refuses `--loop none` without
-`--squeeze`.
+`OPTIONS` defaults to `--loop - --loop-subs 1 --in-driver 0 --squeeze auto`: Roon/LMS, UPnP, and any application
+that plays to the ALSA output `audiolaz`. With `--loop none` (the network inputs only) the player needs `--squeeze`.
 
 The kernel module: `modprobe snd-audiolaz` (its options: `modinfo snd-audiolaz`); to load it at boot with OpenRC, add
 `modules="snd-audiolaz"` to `/etc/conf.d/modules` (systemd: `echo snd-audiolaz > /etc/modules-load.d/audiolaz.conf`).

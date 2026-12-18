@@ -14,7 +14,7 @@ After=network-online.target sound.target
 
 [Service]
 Type=simple
-Environment="NAME=audiolaz" "DAC=hw:0,0" "PAGE=8765" "OPTIONS=--loop none --squeeze auto"
+Environment="NAME=audiolaz" "DAC=hw:0,0" "PAGE=8765" "OPTIONS=--loop - --loop-subs 1 --in-driver 0 --squeeze auto"
 StateDirectory=audiolaz-player
 ExecStart=/usr/bin/audiolaz-player --rooms /var/lib/audiolaz-player --name ${NAME} --dac ${DAC} --page ${PAGE} $OPTIONS
 Restart=on-failure

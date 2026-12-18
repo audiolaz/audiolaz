@@ -18,6 +18,9 @@ audiolaz-player [--loop <index|id>|none] [--loop-subs N] [--dac <ALSA device | C
 | `--name` | the player's name (Roon's zone, the AirPlay input, the UPnP renderer) |
 | `--loop <card>` `--loop-subs N` | Linux: the ALSA Loopback card (`snd-aloop`) whose subdevices 0…N−1 the local sources play into |
 | `--loop none` | no Loopback: the Squeezebox input only (and the built-in UPnP renderer with `--upnp on`) |
+| `--loop -` | no Loopback, but the player's own inputs below are read |
+| `--in-driver k` | Linux: input k reads the ALSA output `audiolaz` (`pcm_azdrv.c`); with no Loopback: `--loop - --loop-subs 1 --in-driver 0` |
+| `--in-card k[=s],…` | Linux: input k reads stream s of the `audiolaz` sound card (`snd-audiolaz`) |
 | `--dac` | the default output: an ALSA device (`hw:CARD=…,DEV=0`; `plughw:` lets ALSA convert what the card refuses) or, on macOS, a device's UID or name |
 | `--page <port>` | the player's own web page and its HTTP API (below) |
 | `--upnp on` | the built-in UPnP/DLNA renderer |
