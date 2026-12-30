@@ -13,7 +13,7 @@ source=("$pkgbase-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         audiolaz-player.service
         audiolaz-player.conf
         50-audiolaz.conf)
-sha256sums=('e43b2616bd4f2be5e5923b74ff354a9043ff30934e3b1cd817d7de05251605ac'
+sha256sums=('3529418aa17b04322b751f1afdfb70e5750538155da38a2ea1e139dd2ba7c04a'
             '2d0acb504f39627fb3a46b8007b61d265415c292aba328013c364cfc8459a647'
             'f1ba249d31d0a4ccf544f55530131641d630dd3e78451349ce82bead765f4d10'
             'dfbebfd8ccc5d783db8f54421422827c4172f227c127eeb95a343d726ff9c4d4')
